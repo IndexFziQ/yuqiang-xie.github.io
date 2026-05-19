@@ -1,840 +1,885 @@
-<!DOCTYPE HTML>
-<!--
-	Read Only by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-		<link rel="icon" type="image/jpg" href="images/UCAS.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Yuqiang Xie</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="icon" type="image/jpg" href="images/avatar.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #c53030;
+            --text-color: #2d3748;
+            --text-light: #4a5568;
+            --bg-color: #fdfcfb;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --highlight-bg: #f7fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        
+        a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        
+        a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            display: block;
+            padding: 1rem 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-color);
+            letter-spacing: 0.02em;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header / Hero Section */
+        .header {
+            padding: 100px 0 60px;
+            margin-top: 50px;
+        }
+        
+        .header-content {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .header-text h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .header-text .intro {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .header-text .intro strong {
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.3rem;
+        }
+        
+        .links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--highlight-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        
+        .links a:hover {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .profile-image {
+            width: 100%;
+            max-width: 280px;
+        }
+        
+        .profile-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Research Highlights */
+        .research-highlights {
+            background: linear-gradient(135deg, var(--highlight-bg) 0%, #edf2f7 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .research-highlights h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .research-highlights-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .research-highlights-content .highlight-item {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--text-color);
+        }
+        
+        .research-highlights-content .highlight-item strong {
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        .research-highlights p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+        
+        .research-highlights strong {
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .research-highlights-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        section:first-of-type {
+            border-top: none;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+        
+        /* News Section */
+        .news-list {
+            list-style: none;
+        }
+        
+        .news-list li {
+            padding: 0.6rem 0;
+            display: flex;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .news-date {
+            font-weight: 600;
+            color: var(--secondary-color);
+            min-width: 100px;
+        }
+        
+        .news-content {
+            color: var(--text-color);
+        }
+        
+        .highlight-venue {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* Publications */
+        .pub-year {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .pub-year:first-of-type {
+            margin-top: 0;
+        }
+        
+        .pub-list {
+            list-style: none;
+        }
+        
+        .pub-list li {
+            padding: 1rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        .pub-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .pub-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.02rem;
+        }
+        
+        .pub-authors {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin: 0.3rem 0;
+        }
+        
+        .pub-authors .me {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .pub-venue {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+        
+        .pub-links {
+            margin-top: 0.4rem;
+        }
+        
+        .pub-links a {
+            font-size: 0.85rem;
+            margin-right: 0.8rem;
+            color: var(--secondary-color);
+        }
+        
+        .pub-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Education & Experience */
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            align-items: start;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        .timeline-content p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+        
+        .timeline-content .role {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .timeline-logo {
+            width: 80px;
+            height: 80px;
+            background: var(--highlight-bg);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .timeline-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            padding: 6px;
+        }
+        
+        .timeline-logo img.logo-square {
+            width: 100%;
+            height: 100%;
+            padding: 4px;
+        }
+        
+        .timeline-logo img.logo-wide {
+            width: 100%;
+            height: auto;
+            padding: 8px 4px;
+        }
+        
+        .timeline-logo.logo-cas {
+            width: 120px;
+            height: 60px;
+        }
+        
+        .timeline-logo.logo-cas img {
+            width: 100%;
+            height: auto;
+            padding: 4px;
+        }
+        
+        /* Awards */
+        .awards-list {
+            display: grid;
+            gap: 0.8rem;
+        }
+        
+        .award-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            background: var(--highlight-bg);
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        
+        .award-year {
+            font-weight: 600;
+            color: var(--secondary-color);
+            min-width: 80px;
+        }
+        
+        /* Service */
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .service-list strong {
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        footer a {
+            color: var(--text-light);
+        }
+        
+        /* Visitor Map */
+        .visitor-map {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-image {
+                max-width: 200px;
+                margin: 0 auto;
+                order: -1;
+            }
+            
+            nav ul {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                padding: 0.5rem;
+            }
+            
+            nav ul li a {
+                padding: 0.5rem;
+                font-size: 0.85rem;
+            }
+            
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            
+            .timeline-logo {
+                display: none;
+            }
+            
+            .news-list li {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+        }
+    </style>
 	</head>
-	<body class="is-preload">
-
-		<!-- Header -->
-			<section id="header">
-				<header>
-					<span class="image avatar"><img src="images/avatar.jpg" alt="" /></span>
-					<h1 id="logo"><a href="#">Yuqiang Xie</a></h1>
-					<p>LLM Researcher at <a href="https://github.com/SkyworkAI">Skywork AI</a>.<br /> 
-					Ph.D. in NLP from IIE, CAS.<br />
-					E-mail: indexfziq [at] gmail.com <br />
-					<a href="https://drive.google.com/file/d/1SbJcdFIsFyymFVuP29TolXSIzVrkZuSF/view?usp=sharing">CV</a>
-					<a href="https://scholar.google.com/citations?user=BXIXSy0AAAAJ">Google Scholar</a>
-					<a href="https://www.zhihu.com/people/indexfziq">Zhi Hu</a>
-					</p>
-				</header>
-				<nav id="nav">
-					<ul>
-						<li><a href="#one" class="active">Profile</a></li>
-						<li><a href="#two">Publications</a></li>
-						<li><a href="#three">Service</a></li>
-						<li><a href="#four">Misc</a></li>
-					</ul>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#awards">Awards</a></li>
+						            </ul>
 				</nav>
-				<footer>
-					<ul class="icons">
-						<li><a href="https://twitter.com/IndexFziQ" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-						<li><a href="https://www.facebook.com/fziq.index.1" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-						<li><a href="https://www.instagram.com/yqxie.nlper/" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-						<li><a href="http://github.com/IndexFziQ" class="icon brands fa-github"><span class="label">Github</span></a></li>
-					</ul>
-				</footer>
-			</section>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
-
-				<!-- Main -->
-					<div id="main">
-
-						<!-- One -->
-							<section id="one">
-								<!-- <div class="image main" data-position="center">
-									<img src="images/banner.jpg" alt="" />
-								</div>
-								-->
 								<div class="container">
-									<header class="major">
-										<h2>Homepage</h2>
-										<p>Profile</p>
-									</header>
-									<p>I am now a LLM researcher in <a href="https://github.com/SkyworkAI">Skywork AI</a>, focusing on storytelling in social intelligence, script&novel generation and agents in game&meta. Before that, I recived Ph.D. from <b>Eyas</b> Natural Language Processing Group at the <a href="http://www.ucas.edu.cn">IIE, CAS</a> and <a href="http://www.iie.ac.cn">UCAS</a>.
-									I am fortunate to be advised by Prof. <a href="http://people.ucas.ac.cn/~0031884">Yue Hu</a>.
-									Prior to IIE, CAS, I received B.E. in SCST from <a href="http://www.cumt.edu.cn">CUMT</a>.</p>
-
-									<p>My academic interests are interdisciplinary, including (1) using computational methods to investigate fundamental cognitive psychological questions and (2) applying findings from cognitive psychology to develop techniques for automatic natural language processing. My long-term goal is to build AI systems that can understand, reason and create about the human mental states of participants in textual narratives, conversations, etc. </p>
+        <!-- Header / Hero Section -->
+        <header class="header" id="home">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Yuqiang Xie</h1>
+                    <p class="intro">
+                        I am a Research Scientist at <a href="https://github.com/SkyworkAI"><strong>Skywork AI, Kunlun Inc.</strong></a> Currently, I am passionate about 
+                        <strong>Story-driven World Model</strong> and <strong>AI Game</strong>.  
+                        I received my Ph.D. from <a href="http://www.iie.ac.cn">Institute of Information Engineering (IIE)</a>, 
+                        <a href="http://www.ucas.edu.cn">Chinese Academy of Sciences (CAS)</a>, advised by Prof. <a href="http://people.ucas.ac.cn/~0031884">Yue Hu</a>.
+                    </p>
+                    
+                    <div class="contact-info">
+                        <p><strong>Contact:</strong> indexfziq [AT] gmail.com</p>
+                    </div>
+                    
+                    <div class="links">
+                        <a href="https://scholar.google.com/citations?user=BXIXSy0AAAAJ" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+                        <a href="https://github.com/IndexFziQ" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://twitter.com/IndexFziQ" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
+                        <a href="https://www.zhihu.com/people/indexfziq" target="_blank"><i class="fas fa-pen"></i> Zhihu</a>
+                    </div>
+                    
+                    <div class="research-highlights">
+                        <h3>Research Highlights</h3>
+                        <p>
+                            My research focuses on <strong>Multimodal Story Understanding & Generation</strong> and <strong>Cognitive Modeling</strong>, 
+                            spanning applications in story/script/novel generation, social AI, gaming, and metaverse. My interdisciplinary interests include: 
+                            (1) leveraging deep learning to investigate cognitive psychology and sociology questions; 
+                            (2) applying cognitive and sociological insights to advance NLP and multimodal intelligence. 
+                            My ultimate vision is to build a <em>Ready Player One</em>-style <strong>Metaverse</strong> — an immersive world where AI systems can understand human minds, 
+                            create compelling narratives, and enable seamless human-agent interaction.
+                        </p>
+                    </div>
 								</div>
-							</section>
+                
+                <div class="profile-image">
+                    <img src="images/avatar.jpg" alt="Yuqiang Xie">
+                </div>
+								</div>
+        </header>
 
-						<!-- Two -->
-							<section id="two">
-								<div class="container">
-									<h3>Publications</h3>
-									<h4>2024</h4>
-									<ul>
-									<li>
-										<b>SkyScript-100M: 1,000,000,000 Pairs of Scripts and Shooting Scripts for Short Drama</b>
-										<br>
-								Jing Tang, Quanlu Jia, <b>Yuqiang Xie</b>*, Zeyu Gong*, Xiang Wen, Jiayi Zhang, Yalong Guo, Guibin Chen, Jiangping Yang
-										<br>
-										Preprint in <i>arxiv</i>.
-										<br>
-										<a target='_blank' href="https://arxiv.org/pdf/2408.09333">[Paper]</a>
-										<a target='_blank' href="https://github.com/vaew/SkyScript-100M">[Code]</a>
-										<!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-										<br>
-										<div id="state_probes_bib" class=bib></div>-->
-									</li>
-									<li>
-										<b>A Group Fairness Lens for Large Language Models</b>
-										<br>
-								Guanqun Bi, Lei Shen, <b>Yuqiang Xie</b>, Yanan Cao, Tiangang Zhu, Xiaodong He
-										<br>
-										Preprint in <i>arxiv</i>.
-										<br>
-										<a target='_blank' href="https://arxiv.org/pdf/2312.15478">[Paper]</a>
-										<!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-										<br>
-										<div id="state_probes_bib" class=bib></div>-->
-									</li>
-									</ul>
-									<h4>2023</h4>
-									<ul>
-									<li>
-										<b>DiffusEmp: A diffusion model-based framework with multi-grained control for empathetic response generation</b>
-										<br>
-								Guanqun Bi, Lei Shen, Yanan Cao, Meng Chen, <b>Yuqiang Xie</b>, Zheng Lin, Xiaodong He
-										<br>
-										In <i>ACL 2023 main conference (Oral)</i>.
-										<br>
-										<a target='_blank' href="https://aclanthology.org/2023.acl-long.158.pdf">[Paper]</a>
-										<a target='_blank' href="https://github.com/surika/DiffusEmp">[Code]</a>
-										<!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-										<br>
-										<div id="state_probes_bib" class=bib></div>-->
-									</li>
-									<li>
-										<b>Learning to know myself: A coarse-to-fine persona-aware training framework for personalized dialogue generation</b>
-										<br>
-								Yunpeng Li, Yue Hu, Yajing Sun, Luxi Xing, Ping Guo, <b>Yuqiang Xie</b>, Wei Peng
-										<br>
-										In <i>Proceedings of the AAAI Conference on Artificial Intelligence, 2023</i>.
-										<br>
-										<a target='_blank' href="https://ojs.aaai.org/index.php/AAAI/article/view/26545/26317">[Paper]</a>
-										<!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-										<br>
-										<div id="state_probes_bib" class=bib></div>-->
-									</li>
-									</ul>
-									<h4>2022</h4>
-									<ul>
-									<li>
-										<b>COMMA: Modeling Relationship among Motivations, Emotions and Actions in Language-based Human Activities</b>
-										<br>
-								<b>Yuqiang Xie</b>, Yue Hu, Wei Peng, Guanqun Bi and Luxi Xing
-										<br>
-										In <i>Proceedings of International Conference on Computational Linguistics (COLING), 2022</i>.
-										<br>
-										<a target='_blank' href="https://aclanthology.org/2022.coling-1.15.pdf">[Paper]</a>
-										<a target='_blank' href="https://github.com/IndexFziQ/COMMA">[Code]</a>
-										<!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-										<br>
-										<div id="state_probes_bib" class=bib></div>-->
-									</li>
-									<li>
-						                <b>Psychology-guided Controllable Story Generation</b>
-						                <br>
-								<b>Yuqiang Xie</b>, Yue Hu, Yunpeng Li, Guanqun Bi, Luxi Xing and Wei Peng 
-						                <br>
-						                In <i>Proceedings of International Conference on Computational Linguistics (COLING), 2022</i>.
-						                <br>
-						                <a target='_blank' href="https://aclanthology.org/2022.coling-1.564.pdf">[Paper]</a>
-						                <a target='_blank' href="https://github.com/IndexFziQ/PICS">[Code]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
+        <!-- News Section -->
+        <section id="news">
+            <h2 class="section-title">News</h2>
+            <ul class="news-list">
+                <li>
+                    <span class="news-date">[3/2026]</span>
+                    <span class="news-content"><span class="highlight-venue">SkyReels-V4</span> ranks <strong>#1 globally</strong> on the <a href="https://artificialanalysis.ai/text-to-video" target="_blank">Artificial Analysis</a> <em>Text to Video (With Audio)</em> leaderboard.</span>
+					            </li>
+					            <li>
+                    <span class="news-date">[3/2026]</span>
+                    <span class="news-content">Our paper on <em>Cognitive Analysis Graph for Multi-Turn LLM Safety</em> is accepted to <span class="highlight-venue">ACL 2026 Findings</span>.</span>
+					            </li>
+						            <li>
+                    <span class="news-date">[1/2026]</span>
+                    <span class="news-content">Released <span class="highlight-venue">SkyReels-V4</span>: Multi-modal Video-Audio Generation, Inpainting and Editing Model.</span>
 						            </li>
 						            <li>
-						                <b>CLSEG: Contrastive Learning of Story Ending Generation</b>
-						                <br>
-								<b>Yuqiang Xie</b>, Yue Hu, Luxi Xing, Yunpeng Li, Wei Peng and Ping Guo
-						                <br>
-						                In <i>Proceedings of International Conference on Acoustics, Speech, & Signal Processing (ICASSP), 2022</i>.
-						                <br>
-						                <a target='_blank' href="https://arxiv.org/pdf/2202.09049.pdf">[Paper]</a>
-						                <a target='_blank' href="https://github.com/IndexFziQ/CLSEG">[Code]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
+                    <span class="news-date">[12/2025]</span>
+                    <span class="news-content">Our paper on <em>MetaGDPO</em> for alleviating catastrophic forgetting is accepted to <span class="highlight-venue">AAAI 2025</span>.</span>
 						            </li>
-								<li>
-						                <b>IIE-NLP-Eyas at OutGen: Chinese Outline-conditioned Story Generation via a Progressive Plot-Event-Story Framework <font color="#FF0000">(60M Track Top-1，Main Track Top-4/27 Teams)</font></b>
-						                <br>
-								<b>Yuqiang Xie</b>, Yue Hu, Luxi Xing, Yunpeng Li, Wei Peng and Ping Guo
-						                <br>
-						                In <i>, CIPS-NLGIW, 2022</i>.
-						                <br>
-						                <a target='_blank' href="https://github.com/IndexFziQ/LongLM-Eyas">[Code]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
+						            <li>
+                    <span class="news-date">[10/2025]</span>
+                    <span class="news-content">Released <span class="highlight-venue">SkyReels-V3</span> Technical Report on advanced video generation.</span>
 						            </li>
-								<li>
-						                <b>Modeling Intention, Emotion and External World in Dialogue Systems</b>
-						                <br>
-								Wei Peng, Yue Hu, Luxi Xing, <b>Yuqiang Xie</b>, Xingsheng Zhang and Yajing Sun
-						                <br>
-						                In <i>Proceedings of International Conference on Acoustics, Speech, & Signal Processing (ICASSP), 2022</i>.
-						                <br>
-						                <a target='_blank' href="https://arxiv.org/abs/2202.06476">[Paper]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
-						            	</li>
+						            <li>
+                    <span class="news-date">[5/2025]</span>
+                    <span class="news-content">Two papers accepted to <span class="highlight-venue">ACL 2025</span>: Dynamic Evaluation for LLM Safety and MAGI for Psychiatric Assessment.</span>
+						            </li>
 						            </ul>
-									<h4>2021</h4>
-									<ul>
-						            <li>
-						                <b>IIE-NLP-Eyas at SemEval-2021 Task 4: Enhancing PLM for ReCAM with Special Tokens, Re-Ranking, Siamese Encoders and Back Translation <font color="#FF0000">(Top-8/237 Teams)</font> </b>
-						                <br>
-						                <b>Yuqiang Xie</b>, Luxi Xing, Wei Peng and Yue Hu
-						                <br>
-						                In <i>Proceedings of the Fifteen Workshop on Semantic Evaluation, SemEval@ACL-IJCNLP, 2021</i>.
-						                <br>
-						                <a target='_blank' href="https://aclanthology.org/2021.semeval-1.22.pdf">[Paper]</a>
-						                <a target='_blank' href="https://github.com/IndexFziQ/IIE-NLP-Eyas-SemEval2021">[Code]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
+        </section>
+
+        <!-- Publications Section -->
+        <section id="publications">
+            <h2 class="section-title">Selected Publications</h2>
+            <p style="margin-bottom: 1rem; font-size: 0.95rem; color: var(--text-light);">
+                Full list available on <a href="https://scholar.google.com/citations?user=BXIXSy0AAAAJ">Google Scholar</a>. 
+                * denotes equal contribution, † denotes corresponding author.
+            </p>
+
+            <h3 class="pub-year">2026</h3>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">SkyReels-V4: Multi-modal Video-Audio Generation, Inpainting and Editing Model</div>
+                    <div class="pub-authors">SkyReels Team @ Skywork AI</div>
+                    <div class="pub-venue">Technical Report, 2026</div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2602.21818" target="_blank">[Paper]</a>
+                    </div>
 						            </li>
-
 						            <li>
-						                <b>APER: AdaPtive Evidence-driven Reasoning Network for machine reading comprehension with unanswerable questions</b>
-						                <br>
-						                Wei Peng, Yue Hu, Jing Yu, Luxi Xing and <b>Yuqiang Xie</b>
-						                <br>
-						                In <i>Knowledge-Based Systems 229, 107364, 2021</i>.
-						                <br>
-						                <a target='_blank' href="https://www.researchgate.net/profile/Wei-Peng-34/publication/353761466_APER_AdaPtive_Evidence-driven_Reasoning_Network_for_machine_reading_comprehension_with_unanswerable_questions/links/61206c3d0c2bfa282a5cda60/APER-AdaPtive-Evidence-driven-Reasoning-Network-for-machine-reading-comprehension-with-unanswerable-questions.pdf">[Paper]</a>
-
+                    <div class="pub-title">Cognitive Analysis Graph–Guided Multi-Turn Safety Enhancement for Large Language Models</div>
+                    <div class="pub-authors">Lanxue Zhang, <span class="me">Yuqiang Xie</span>, Yanan Cao, Fang Fang, Yangxi Li</div>
+                    <div class="pub-venue">ACL 2026 Findings (CCF A)</div>
 						            </li>
 						            </ul>
 
-									<h4>2020</h4>
-									<ul>
-						            <li>
-						                <b>Enhancing Pre-trained Language Models by Self-Supervised Learning for Story Cloze Test</b>
-						                <br>
-						                <b>Yuqiang Xie</b>, Yue Hu, Luxi Xing, Chunhui Wang, Yong Hu, Xiangpeng Wei and Yajing Sun
-						                <br>
-						                In <i>Proceedings of Knowledge Science, Engineering and Management (KSEM), 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://rd.springer.com/chapter/10.1007/978-3-030-55130-8_24">[Paper]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
+            <h3 class="pub-year">2025</h3>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">SkyReels-V3 Technical Report</div>
+                    <div class="pub-authors">SkyReels Team @ Skywork AI</div>
+                    <div class="pub-venue">Technical Report, 2025</div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2601.17323" target="_blank">[Paper]</a>
+                        <a href="https://github.com/SkyworkAI/SkyReels-V3" target="_blank">[Code]</a>
+                    </div>
 						            </li>
-
-						            <li>
-						                <b>History-Adaption Knowledge Incorporation Mechanism for Multi-Turn Dialogue System</b>
-						                <br>
-						                Yajing Sun, Yue Hu, Luxi Xing, Jing Yu and <b>Yuqiang Xie</b>
-						                <br>
-						                In <i>The Thirty-Fourth AAAI Conference on Artificial Intelligence (AAAI), 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://ojs.aaai.org/index.php/AAAI/article/view/6425">[Paper]</a>
-
+									<li>
+                    <div class="pub-title">Improving Narrative Video Moment Retrieval via Native Multimodality and Theory-of-Mind Reasoning</div>
+                    <div class="pub-authors">Xuanyue Zhong*, <span class="me">Yuqiang Xie</span>* (equal contribution), Guanqun Bi, Junping Yang, Guibin Chen</div>
+                    <div class="pub-venue">Technical Report, 2025</div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2604.23198" target="_blank">[Paper]</a>
+                    </div>
 						            </li>
 						            <li>
-						                <b>Coarse-To-Careful: Seeking Semantic-Related Knowledge for Open-Domain Commonsense Question Answering</b>
-						                <br>
-						                Luxi Xing, Yue Hu, <b>Yuqiang Xie</b>, Wei Peng and Jing Yu
-						                <br>
-						                In <i>Proceedings of International Conference on Acoustics, Speech, & Signal Processing (ICASSP), 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://ieeexplore.ieee.org/abstract/document/9413878">[Paper]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
-						            </li>
-
-						            <li>
-						                <b>A Matching-Integration-Verification Model for Multiple-Choice Reading Comprehension</b>
-						                <br>
-						                Luxi Xing, Yue Hu, <b>Yuqiang Xie</b>, Chunhui Wang and Yong Hu
-						                <br>
-						                In <i>Proceedings of Knowledge Science, Engineering and Management (KSEM), 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://rd.springer.com/chapter/10.1007/978-3-030-55393-7_21">[Paper]</a>
-
+                    <div class="pub-title">MetaGDPO: Alleviating Catastrophic Forgetting with Metacognitive Knowledge through Group Direct Preference Optimization</div>
+                    <div class="pub-authors">Lanxue Zhang*, <span class="me">Yuqiang Xie</span>* (equal contribution), Fang Fang, Fanglong Dong, Rui Liu, Yanan Cao</div>
+                    <div class="pub-venue">AAAI 2025 (CCF A)</div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2511.12113" target="_blank">[Paper]</a>
+                    </div>
 						            </li>
 						            <li>
-						                <b>Bi-directional Cognitive Thinking Network for Machine Reading Comprehension</b>
-						                <br>
-						                Wei Peng, Yue Hu, Luxi Xing, <b>Yuqiang Xie</b>, Jing Yu, Yajing Sun and Xiangpeng Wei
-						                <br>
-						                In <i>Proceedings of International Conference on Computational Linguistics (COLING), 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://arxiv.org/abs/2010.10286">[Paper]</a>
-
-						            </li>
-						            <li>
-						                <b>MCR-Net: A Multi-Step Co-Interactive Relation Network for Unanswerable Questions on Machine Reading Comprehension</b>
-						                <br>
-						                Wei Peng, Yue Hu, Jing Yu, Luxi Xing, <b>Yuqiang Xie</b>, Zihao Zhu and Yajing Sun
-						                <br>
-						                In <i>Proceedings of International Conference on Acoustics, Speech, & Signal Processing (ICASSP), 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://ieeexplore.ieee.org/abstract/document/9413435/">[Paper]</a>
-						            </li>
-						            <li>
-						                <b>IIE-NLP-NUT at SemEval-2020 Task 4: Guiding PLM with Prompt Template Reconstruction Strategy for ComVE <font color="#FF0000">(Top-3/609 Teams)</font></b>
-						                <br>
-						                Luxi Xing, <b>Yuqiang Xie</b>, Yue Hu and Wei Peng
-						                <br>
-						                In <i>Proceedings of the Fourteenth Workshop on Semantic Evaluation, SemEval@COLING, 2020</i>.
-						                <br>
-						                <a target='_blank' href="https://arxiv.org/abs/2007.00924">[Paper]</a>
-
-						            </li>
-						        	</ul>
-
-						        	<h4>2019</h4>
-									<ul>
-						            <li>
-						                <b>Dynamic Task-Specific Factors for Meta-Embedding</b>
-						                <br>
-						                <b>Yuqiang Xie</b>, Yue Hu, Luxi Xing and Xiangpeng Wei
-						                <br>
-						                In <i>Proceedings of Knowledge Science, Engineering and Management (KSEM), 2019</i>.
-						                <br>
-						                <a target='_blank' href="https://rd.springer.com/chapter/10.1007/978-3-030-29563-9_7">[Paper]</a>
-						                <!--<a onclick="toggle_bib('state_probes')" href="javascript:void(0);">[<span id="state_probes_bib_text">Show</span> Bib</a><a> | </a><a onclick="copy_bib('state_probes')" href="javascript:void(0);">Copy Bib]</a>
-						                <br>
-						                <div id="state_probes_bib" class=bib></div>-->
-						            </li>
-						            </ul>
-									<!--
-									<ul class="feature-icons">
-										<li class="icon solid fa-code">Write all the code</li>
-										<li class="icon solid fa-cubes">Stack small boxes</li>
-										<li class="icon solid fa-book">Read books and stuff</li>
-										<li class="icon solid fa-coffee">Drink much coffee</li>
-										<li class="icon solid fa-bolt">Lightning bolt</li>
-										<li class="icon solid fa-users">Shadow clone technique</li>
-									</ul>
-									-->
-								</div>
-							</section>
-
-						<!-- Three -->
-							<section id="three">
-								<div class="container">
-									<h3>Professional Services</h3>
-									<h4>Reviewer/Program Committee</h4>
-									<ul>
-						            <li>
-						                ACL Rolling Review: 2021-
-						            </li>
-						            <li>
-						                ACL: 2020, 2021, 2022
-						            </li>
-						            <li>
-						                EMNLP: 2020, 2021, 2022
-						            </li>
-						            <li>
-						                SemEval: 2020, 2021
-						            </li>
-						            <li>
-						                AAAI: 2020, 2021, 2022, 2023
+                    <div class="pub-title">Dynamic Evaluation with Cognitive Reasoning for Multi-turn Safety of Large Language Models</div>
+                    <div class="pub-authors">Lanxue Zhang, Yanan Cao, <span class="me">Yuqiang Xie</span>, Fang Fang, Yangxi Li</div>
+                    <div class="pub-venue">ACL 2025 (CCF A)</div>
+                    <div class="pub-links">
+                        <a href="https://aclanthology.org/2025.acl-long.963/" target="_blank">[Paper]</a>
+                        <a href="https://github.com/Qlanxue/CogSafe" target="_blank">[Code]</a>
+                    </div>
 						            </li>
 							    <li>
-						                TASLP: 2022-
+                    <div class="pub-title">MAGI: Multi-Agent Guided Interview for Psychiatric Assessment</div>
+                    <div class="pub-authors">Guanqun Bi, Zhuang Chen, Zhoufu Liu, Hongkai Wang, Xiyao Xiao, <span class="me">Yuqiang Xie</span>, Wen Zhang, Yongkang Huang, Yuxuan Chen, Minlie Huang</div>
+                    <div class="pub-venue">ACL 2025 Findings (CCF A)</div>
+                    <div class="pub-links">
+                        <a href="https://aclanthology.org/2025.findings-acl.1278/" target="_blank">[Paper]</a>
+                    </div>
 						            </li>
+
 						            <li>
-						                NLPCC: 2021, 2022, 2023
+										<div class="pub-title">A Group Fairness Lens for Large Language Models</div>
+										<div class="pub-authors">Guanqun Bi, Lei Shen, <span class="me">Yuqiang Xie</span>, Yanan Cao, Tiangang Zhu, Xiaodong He</div>
+										<div class="pub-venue">EMNLP 2025 Findings (CCF B)</div>
+										<div class="pub-links">
+											<a href="https://arxiv.org/pdf/2312.15478" target="_blank">[Paper]</a>
+										</div>
 						            </li>
 						            </ul>
-							
-								<h4>Invited Talks</h4>
-									<ul>
-						            <li>
-						                Prompt Learning for Text Classification (IIE, CAS): Nov., 2021
-						            </li>
-						            <li>
-						                Auto-construct Commonsense Knowledge Graph with COMET (DeepShare): Jul., 2020
-						            </li>
-						            <li>
-						                MS MARCO Leader-board Analysis (BIT): Dec., 2018
-						            </li>
-						            </ul>
-									<!--
-									<div class="features">
-										<article>
-											<a href="#" class="image"><img src="images/pic01.jpg" alt="" /></a>
-											<div class="inner">
-												<h4>Possibly broke spacetime</h4>
-												<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer adipiscing ornare amet.</p>
-											</div>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/pic02.jpg" alt="" /></a>
-											<div class="inner">
-												<h4>Terraformed a small moon</h4>
-												<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer adipiscing ornare amet.</p>
-											</div>
-										</article>
-										<article>
-											<a href="#" class="image"><img src="images/pic03.jpg" alt="" /></a>
-											<div class="inner">
-												<h4>Snapped dark matter in the wild</h4>
-												<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer adipiscing ornare amet.</p>
-											</div>
-										</article>
-									</div>
-									-->
+
+            <h3 class="pub-year">2024</h3>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">SkyScript-100M: 1,000,000,000 Pairs of Scripts and Shooting Scripts for Short Drama</div>
+                    <div class="pub-authors">Jing Tang, Quanlu Jia, <span class="me">Yuqiang Xie</span>† (corresponding), Zeyu Gong, Xiang Wen, Jiayi Zhang, Yalong Guo, Guibin Chen, Jiangping Yang</div>
+                    <div class="pub-venue">Technical Report, 2024</div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2408.09333" target="_blank">[Paper]</a>
+                        <a href="https://github.com/vaew/SkyScript-100M" target="_blank">[Code]</a>
 								</div>
-							</section>
-						
-									
-						<!-- four -->
-							<section id="four">
-								<div class="container">
-									<h3>Misc</h3>
-
-								<h4>Open Source</h4>
-								<ul>
-						            <li>
-						                <b>GNN4NLP Paper List (Star 800+):</b> <a target='_blank' href="https://github.com/IndexFziQ/GNN4NLP-Papers">https://github.com/IndexFziQ/GNN4NLP-Papers</a>
-						            </li>
-									<li>
-						                <b>Diffusion4NLP Paper List (Star 100+):</b> <a target='_blank' href="https://github.com/IndexFziQ/Diffusion4NLP-Papers">https://github.com/IndexFziQ/Diffusion4NLP-Papers</a>
-						            </li>
-						            <li>
-						                <b>KMRC Paper List (Star 50+):</b> <a target='_blank' href="https://github.com/IndexFziQ/KMRC-Papers">https://github.com/IndexFziQ/KMRC-Papers</a>
-						            </li>
-						            <li>
-						                <b>Notes of MRC Papers (Reading Volume 7W+):</b> <a target='_blank' href="https://www.zhihu.com/column/indexfziq">https://www.zhihu.com/column/indexfziq</a>
-						            </li>
-							    <li>
-						                <b>Academic Blog (Reading Volume 1W+):</b> <a target='_blank' href="https://indexfziq.github.io">https://indexfziq.github.io</a>
-						            </li>
-							    <li>
-						                <b>MSMARCO MRC Analysis: </b> <a target='_blank' href="https://github.com/IndexFziQ/MSMARCO-MRC-Analysis">https://github.com/IndexFziQ/MSMARCO-MRC-Analysis</a>
-						            </li>
-						            </ul>
-
-
-						            <h4>Teaching</h4>
-									<ul>
-						            <li>
-						                Deep Learning for Natural Language Processing (DL4NLP) at University of Chinese Academy of Sciences and IIE, CAS: 2020, 2021, 2022. Service as Teaching assistant.
 						            </li>
 						            </ul>
 								
-							    <h4>Patent</h4>
-									<ul>
+            <h3 class="pub-year">2023</h3>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">DiffusEmp: A Diffusion Model-Based Framework with Multi-Grained Control for Empathetic Response Generation</div>
+                    <div class="pub-authors">Guanqun Bi, Lei Shen, Yanan Cao, Meng Chen, <span class="me">Yuqiang Xie</span>, Zheng Lin, Xiaodong He</div>
+                    <div class="pub-venue">ACL 2023 (CCF A, Oral)</div>
+                    <div class="pub-links">
+                        <a href="https://aclanthology.org/2023.acl-long.158.pdf" target="_blank">[Paper]</a>
+                        <a href="https://github.com/surika/DiffusEmp" target="_blank">[Code]</a>
+                    </div>
+						            </li>
 						            <li>
-						                一种人类行为与情感的预测、溯源方法与装置，申请号:2020110453104.8. 已授权。
+                    <div class="pub-title">Learning to Know Myself: A Coarse-to-Fine Persona-Aware Training Framework for Personalized Dialogue Generation</div>
+                    <div class="pub-authors">Yunpeng Li, Yue Hu, Yajing Sun, Luxi Xing, Ping Guo, <span class="me">Yuqiang Xie</span>, Wei Peng</div>
+                    <div class="pub-venue">AAAI 2023 (CCF A)</div>
+                    <div class="pub-links">
+                        <a href="https://ojs.aaai.org/index.php/AAAI/article/view/26545/26317" target="_blank">[Paper]</a>
+                    </div>
 						            </li>
 						            </ul>
 									
-								<h4>Awards</h4>
-								<ul>
-						            <li>
-						                Outstanding student leader, University of Chinese Academy of Sciences: 2018-2019
+            <h3 class="pub-year">2022</h3>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">COMMA: Modeling Relationship among Motivations, Emotions and Actions in Language-based Human Activities</div>
+                    <div class="pub-authors"><span class="me">Yuqiang Xie</span>, Yue Hu, Wei Peng, Guanqun Bi, Luxi Xing</div>
+                    <div class="pub-venue">COLING 2022 (CCF B)</div>
+                    <div class="pub-links">
+                        <a href="https://aclanthology.org/2022.coling-1.15.pdf" target="_blank">[Paper]</a>
+                        <a href="https://github.com/IndexFziQ/COMMA" target="_blank">[Code]</a>
+                    </div>
 						            </li>
 						            <li>
-						                Merit Student, University of Chinese Academy of Sciences: 2018-2019
+                    <div class="pub-title">Psychology-guided Controllable Story Generation</div>
+                    <div class="pub-authors"><span class="me">Yuqiang Xie</span>, Yue Hu, Yunpeng Li, Guanqun Bi, Luxi Xing, Wei Peng</div>
+                    <div class="pub-venue">COLING 2022 (CCF B)</div>
+                    <div class="pub-links">
+                        <a href="https://aclanthology.org/2022.coling-1.564.pdf" target="_blank">[Paper]</a>
+                        <a href="https://github.com/IndexFziQ/PICS" target="_blank">[Code]</a>
+                    </div>
 						            </li>
 						            <li>
-						                Excellent Graduation Project, China University of Mining and Technology: Jun. , 2017
+                    <div class="pub-title">CLSEG: Contrastive Learning of Story Ending Generation</div>
+                    <div class="pub-authors"><span class="me">Yuqiang Xie</span>, Yue Hu, Luxi Xing, Yunpeng Li, Wei Peng, Ping Guo</div>
+                    <div class="pub-venue">ICASSP 2022 (CCF B)</div>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/pdf/2202.09049.pdf" target="_blank">[Paper]</a>
+                        <a href="https://github.com/IndexFziQ/CLSEG" target="_blank">[Code]</a>
+                    </div>
 						            </li>
 						            </ul>
+
+            <h3 class="pub-year">2021</h3>
+            <ul class="pub-list">
+                <li>
+                    <div class="pub-title">IIE-NLP-Eyas at SemEval-2021 Task 4: Enhancing PLM for ReCAM with Special Tokens, Re-Ranking, Siamese Encoders and Back Translation</div>
+                    <div class="pub-authors"><span class="me">Yuqiang Xie</span>, Luxi Xing, Wei Peng, Yue Hu</div>
+                    <div class="pub-venue">SemEval @ ACL-IJCNLP 2021 (Top 8/237 Teams)</div>
+                    <div class="pub-links">
+                        <a href="https://aclanthology.org/2021.semeval-1.22.pdf" target="_blank">[Paper]</a>
+                        <a href="https://github.com/IndexFziQ/IIE-NLP-Eyas-SemEval2021" target="_blank">[Code]</a>
 							</div>
+						            </li>
+						            </ul>
 							</section>	
 					
-									<!--
-									<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer non. Adipiscing cubilia elementum integer. Integer eu ante ornare amet commetus.</p>
-									<form method="post" action="#">
-										<div class="row gtr-uniform">
-											<div class="col-6 col-12-xsmall"><input type="text" name="name" id="name" placeholder="Name" /></div>
-											<div class="col-6 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Email" /></div>
-											<div class="col-12"><input type="text" name="subject" id="subject" placeholder="Subject" /></div>
-											<div class="col-12"><textarea name="message" id="message" placeholder="Message" rows="6"></textarea></div>
-											<div class="col-12">
-												<ul class="actions">
-													<li><input type="submit" class="primary" value="Send Message" /></li>
-													<li><input type="reset" value="Reset Form" /></li>
-												</ul>
+        <!-- Education Section -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2017 - 2023</div>
+                <div class="timeline-content">
+                    <h4>University of Chinese Academy of Sciences (CAS)</h4>
+                    <p>Institute of Information Engineering</p>
+                    <p class="role">Ph.D. in Cyberspace Security</p>
+                    <p>Advisor: Prof. <a href="http://people.ucas.ac.cn/~0031884">Yue Hu</a></p>
 											</div>
+                <div class="timeline-logo logo-cas"><img src="images/cas_logo.png" alt="CAS"></div>
 										</div>
-									</form>
-									-->
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2013 - 2017</div>
+                <div class="timeline-content">
+                    <h4>China University of Mining and Technology (CUMT)</h4>
+                    <p>School of Computer Science and Technology</p>
+                    <p class="role">B.E. in Network Engineering</p>
+                </div>
+                <div class="timeline-logo"><img src="images/cumt_logo.webp" alt="CUMT" class="logo-square"></div>
 								</div>
 							</section>
+					
+        <!-- Work Experience Section -->
+        <section id="experience">
+            <h2 class="section-title">Work Experience</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2023 - Present</div>
+                <div class="timeline-content">
+                    <h4>Skywork AI, Kunlun Inc.</h4>
+                    <p class="role">Research Scientist</p>
+                    <p>• IC, AI Gaming (2023.07 - 2024.05)</p>
+                    <p>• Leader, Story Foundation Model (2024.06 - 2025.05)</p>
+                    <p>• IC, Video Generation Model (2025.06 - Present)</p>
+											</div>
+                <div class="timeline-logo"><img src="images/skywork_logo.png" alt="Skywork AI" class="logo-square"></div>
+											</div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">2022 - 2023</div>
+                <div class="timeline-content">
+                    <h4>Baidu</h4>
+                    <p>Core Search Strategy Department</p>
+                    <p class="role">Research Intern</p>
+										</div>
+                <div class="timeline-logo"><img src="images/baidu_logo.webp" alt="Baidu" class="logo-wide"></div>
+										</div>
+									</section>
 
-							<section>
-								<div align="center">
-								<a href="https://clustrmaps.com/site/1c14m" title="Visit tracker"><img src="//clustrmaps.com/map_v2.png?cl=080808&w=300&t=n&d=HSOaVlJnCZX0AzTiVA3ClTcRUZWxPajgkmJm005SBVA&co=ffffff&ct=808080" /></a>
-								</div>
+        <!-- Awards Section -->
+        <section id="awards">
+            <h2 class="section-title">Scholarships & Awards</h2>
+            
+            <div class="awards-list">
+                <div class="award-item">
+                    <span class="award-year">2021</span>
+                    <span>CIPS-NLGIW Chinese Story Generation: 60M Track <strong style="color: var(--accent-color);">1st Place</strong></span>
+												</div>
+                <div class="award-item">
+                    <span class="award-year">2020</span>
+                    <span>SemEval @ COLING Commonsense Validation & Explanation: <strong style="color: var(--accent-color);">3rd/609 Teams</strong></span>
+												</div>
+                <div class="award-item">
+                    <span class="award-year">2021</span>
+                    <span>SemEval @ ACL-IJCNLP Reading Comprehension Abstract Summarization: <strong style="color: var(--accent-color);">8/237 (Top 3%) Teams</strong></span>
+												</div>
+                <div class="award-item">
+                    <span class="award-year">2018-2019</span>
+                    <span>Outstanding Student Leader, University of Chinese Academy of Sciences</span>
+												</div>
+                <div class="award-item">
+                    <span class="award-year">2018-2019</span>
+                    <span>Merit Student, University of Chinese Academy of Sciences</span>
+												</div>
+                <div class="award-item">
+                    <span class="award-year">2017</span>
+                    <span>Outstanding Graduation Project, China University of Mining and Technology</span>
+												</div>
+												</div>
+									</section>
+
+        <!-- Professional Service Section -->
+        <section id="service">
+            <h2 class="section-title">Professional Service</h2>
+            
+            <ul class="service-list">
+                <li><strong>Reviewer / Program Committee:</strong> ACL, EMNLP, AAAI, TASLP, NLPCC (2020 - Present)</li>
+										</ul>
 							</section>
-						<!-- Six -->
-						<!--
-							<section id="six">
-								<div class="container">
-									<h3>Elements</h3>
 
-									<section>
-										<h4>Text</h4>
-										<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-										This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-										This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-										<hr />
-										<header>
-											<h4>Heading with a Subtitle</h4>
-											<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-										</header>
-										<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-										<header>
-											<h5>Heading with a Subtitle</h5>
-											<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-										</header>
-										<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-										<hr />
-										<h2>Heading Level 2</h2>
-										<h3>Heading Level 3</h3>
-										<h4>Heading Level 4</h4>
-										<h5>Heading Level 5</h5>
-										<h6>Heading Level 6</h6>
-										<hr />
-										<h5>Blockquote</h5>
-										<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-										<h5>Preformatted</h5>
-										<pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
-}
-
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-									</section>
-
-									<section>
-										<h4>Lists</h4>
-										<div class="row">
-											<div class="col-6 col-12-xsmall">
-												<h5>Unordered</h5>
-												<ul>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Sagittis adipiscing lorem eleifend.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ul>
-												<h5>Alternate</h5>
-												<ul class="alt">
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Sagittis adipiscing lorem eleifend.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-xsmall">
-												<h5>Ordered</h5>
-												<ol>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Etiam vel felis at lorem sed viverra.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Etiam vel felis at lorem sed viverra.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ol>
-												<h5>Icons</h5>
-												<ul class="icons">
-													<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-													<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-													<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-													<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-													<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-													<li><a href="#" class="icon brands fa-tumblr"><span class="label">Tumblr</span></a></li>
-												</ul>
-											</div>
-										</div>
-										<h5>Actions</h5>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Default</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt">Default</a></li>
-										</ul>
-										<ul class="actions small">
-											<li><a href="#" class="button primary small">Small</a></li>
-											<li><a href="#" class="button small">Small</a></li>
-											<li><a href="#" class="button alt small">Small</a></li>
-										</ul>
-										<div class="row">
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-													<li><a href="#" class="button alt">Default</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6 col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-													<li><a href="#" class="button alt small">Small</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary fit">Default</a></li>
-													<li><a href="#" class="button fit">Default</a></li>
-													<li><a href="#" class="button alt fit">Default</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary small fit">Small</a></li>
-													<li><a href="#" class="button small fit">Small</a></li>
-													<li><a href="#" class="button alt small fit">Small</a></li>
-												</ul>
-											</div>
-										</div>
-									</section>
-
-									<section>
-										<h4>Table</h4>
-										<h5>Default</h5>
-										<div class="table-wrapper">
-											<table>
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-
-										<h5>Alternate</h5>
-										<div class="table-wrapper">
-											<table class="alt">
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-									</section>
-
-									<section>
-										<h4>Buttons</h4>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Primary</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt">Alternate</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary large">Large</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt small">Small</a></li>
-										</ul>
-										<ul class="actions fit">
-											<li><a href="#" class="button primary fit">Fit</a></li>
-											<li><a href="#" class="button fit">Fit</a></li>
-											<li><a href="#" class="button alt fit">Fit</a></li>
-										</ul>
-										<ul class="actions fit small">
-											<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-											<li><a href="#" class="button fit small">Fit + Small</a></li>
-											<li><a href="#" class="button alt fit small">Fit + Small</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button alt icon solid fa-check">Icon</a></li>
-										</ul>
-										<ul class="actions">
-											<li><span class="button primary disabled">Primary</span></li>
-											<li><span class="button disabled">Default</span></li>
-											<li><span class="button alt disabled">Alternate</span></li>
-										</ul>
-									</section>
-
-									<section>
-										<h4>Form</h4>
-										<form method="post" action="#">
-											<div class="row gtr-uniform">
-												<div class="col-6 col-12-xsmall">
-													<input type="text" name="demo-name" id="demo-name" value="" placeholder="Name" />
-												</div>
-												<div class="col-6 col-12-xsmall">
-													<input type="email" name="demo-email" id="demo-email" value="" placeholder="Email" />
-												</div>
-												<div class="col-12">
-													<select name="demo-category" id="demo-category">
-														<option value="">- Category -</option>
-														<option value="1">Manufacturing</option>
-														<option value="1">Shipping</option>
-														<option value="1">Administration</option>
-														<option value="1">Human Resources</option>
-													</select>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-													<label for="demo-priority-low">Low Priority</label>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-normal" name="demo-priority">
-													<label for="demo-priority-normal">Normal Priority</label>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-high" name="demo-priority">
-													<label for="demo-priority-high">High Priority</label>
-												</div>
-												<div class="col-6 col-12-medium">
-													<input type="checkbox" id="demo-copy" name="demo-copy">
-													<label for="demo-copy">Email me a copy of this message</label>
-												</div>
-												<div class="col-6 col-12-medium">
-													<input type="checkbox" id="demo-human" name="demo-human" checked>
-													<label for="demo-human">I am a human and not a robot</label>
-												</div>
-												<div class="col-12">
-													<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-												</div>
-												<div class="col-12">
-													<ul class="actions">
-														<li><input type="submit" value="Send Message" /></li>
-														<li><input type="reset" value="Reset" class="alt" /></li>
-													</ul>
-												</div>
-											</div>
-										</form>
-									</section>
-
-									<section>
-										<h4>Image</h4>
-										<h5>Fit</h5>
-										<span class="image fit"><img src="images/banner.jpg" alt="" /></span>
-										<div class="box alt">
-											<div class="row gtr-50 gtr-uniform">
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-											</div>
-										</div>
-										<h5>Left &amp; Right</h5>
-										<p><span class="image left"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-										<p><span class="image right"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-									</section>
-
-								</div>
-							</section>
-						-->
-
-					</div>
-
-				<!-- Footer -->
-					<section id="footer">
-						<div class="container">
-							<ul class="copyright">
-								<li>&copy; Yuqiang Xie. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        <!-- Open Source & Misc -->
+        <section id="misc">
+            <h2 class="section-title">Open Source Contributions</h2>
+            
+            <ul class="service-list">
+                <li><strong>GNN4NLP Paper List</strong> (⭐ 900+): <a href="https://github.com/IndexFziQ/GNN4NLP-Papers" target="_blank">github.com/IndexFziQ/GNN4NLP-Papers</a></li>
+                <li><strong>Diffusion4NLP Paper List</strong> (⭐ 100+): <a href="https://github.com/IndexFziQ/Diffusion4NLP-Papers" target="_blank">github.com/IndexFziQ/Diffusion4NLP-Papers</a></li>
+    
 							</ul>
-						</div>
 					</section>
 
+        <!-- Visitor Map -->
+        <div class="visitor-map">
+            <a href="https://clustrmaps.com/site/1c14m" title="Visit tracker">
+                <img src="https://clustrmaps.com/map_v2.png?cl=080808&w=300&t=n&d=HSOaVlJnCZX0AzTiVA3ClTcRUZWxPajgkmJm005SBVA&co=ffffff&ct=808080" alt="Visitor Map"/>
+            </a>
+											</div>
 			</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+    <footer>
+						<div class="container">
+            <p>&copy; 2024 Yuqiang Xie. All rights reserved.</p>
+						</div>
+    </footer>
 
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 	</body>
 </html>

@@ -46,3 +46,10 @@ nav { background: #faf9f5f2; }
   .projects { grid-template-columns: 1fr; gap: 1.9rem; }
   .project figure { max-height: 260px; }
 }
+.manuscript strong {
+  font: 500 clamp(2.8rem, 4.8vw, 4.2rem)/1.08 Georgia, serif;
+  color: #403528;
+  letter-spacing: -.045em;
+}
+.manuscript span { color: #604d3b; }
+.project-link { display: inline-block; margin-top: .35rem; font-weight: 600; }

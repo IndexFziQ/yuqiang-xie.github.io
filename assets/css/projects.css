@@ -56,3 +56,6 @@ nav { background: #faf9f5f2; }
 
 .project .project-result { margin: .6rem 0 1rem; }
 .project figure + .project-link { margin-top: .9rem; }
+
+.visitor-tracker { display: grid; justify-items: center; gap: .35rem; width: fit-content; max-width: 100%; margin: 0 auto 1rem; }
+.visitor-tracker img { max-width: 100%; height: auto; }

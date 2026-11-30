@@ -3,7 +3,8 @@
 	<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Yuqiang Xie</title>
+		<title>Yuqiang Xie · AI for storytelling</title>
+    <meta name="description" content="Projects and research by Yuqiang Xie in video generation, interactive drama and story language models.">
     <link rel="icon" type="image/jpg" href="images/avatar.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,11 +502,13 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assets/css/projects.css">
 	</head>
 <body>
     <nav>
         <ul>
             <li><a href="#home">Home</a></li>
+            <li><a href="#work">Projects</a></li>
             <li><a href="#news">News</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#education">Education</a></li>
@@ -520,13 +523,7 @@
             <div class="header-content">
                 <div class="header-text">
                     <h1>Yuqiang Xie</h1>
-                    <p class="intro">
-                        I am a Research Scientist at <a href="https://github.com/SkyworkAI"><strong>Skywork AI, Kunlun Inc.</strong></a> Currently, I am passionate about 
-                        <strong>Story-driven World Model</strong> and <strong>AI Game</strong>.  
-                        I received my Ph.D. from <a href="http://www.iie.ac.cn">Institute of Information Engineering (IIE)</a>, 
-                        <a href="http://www.ucas.edu.cn">Chinese Academy of Sciences (CAS)</a>, advised by Prof. <a href="http://people.ucas.ac.cn/~0031884">Yue Hu</a>.
-                    </p>
-                    
+                    <p class="intro">I work on AI for storytelling, from writing a scene to generating its shots and letting viewers choose what happens next.</p>
                     <div class="contact-info">
                         <p><strong>Contact:</strong> indexfziq [AT] gmail.com</p>
                     </div>
@@ -538,17 +535,7 @@
                         <a href="https://www.zhihu.com/people/indexfziq" target="_blank"><i class="fas fa-pen"></i> Zhihu</a>
                     </div>
                     
-                    <div class="research-highlights">
-                        <h3>Research Highlights</h3>
-                        <p>
-                            My research focuses on <strong>Multimodal Story Understanding & Generation</strong> and <strong>Cognitive Modeling</strong>, 
-                            spanning applications in story/script/novel generation, social AI, gaming, and metaverse. My interdisciplinary interests include: 
-                            (1) leveraging deep learning to investigate cognitive psychology and sociology questions; 
-                            (2) applying cognitive and sociological insights to advance NLP and multimodal intelligence. 
-                            My ultimate vision is to build a <em>Ready Player One</em>-style <strong>Metaverse</strong> — an immersive world where AI systems can understand human minds, 
-                            create compelling narratives, and enable seamless human-agent interaction.
-                        </p>
-                    </div>
+
 								</div>
                 
                 <div class="profile-image">
@@ -556,6 +543,60 @@
                 </div>
 								</div>
         </header>
+
+        <section id="work" aria-labelledby="selected-projects">
+            <h2 id="selected-projects" class="section-title">Selected projects</h2>
+            <div class="projects">
+                <article class="project">
+                    <h3>SkyReels</h3>
+                    <p class="field">Video &amp; audio generation</p>
+                    <figure><img src="images/projects/skyreels.jpg" alt="Four output frames from the reference-conditioned dialogue example in the V4 report"></figure>
+                    <p>How do you carry a face, a voice and a performance across shots? SkyReels V4 brings reference images, video and audio into the same generation and editing model.</p>
+                    <details><summary>My contribution &amp; report</summary>
+                        <p>I contributed to data and video understanding on the V4 team. The report shows a dialogue sequence generated from character and audio references.</p>
+                        <p><a href="https://arxiv.org/html/2602.21818v1#S7">Contributor credits</a> · <a href="https://arxiv.org/html/2602.21818v1#A1.SS1">Generation examples</a></p>
+                        <p class="credit">Frames from the SkyReels Team’s V4 report, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+                    </details>
+                </article>
+                <article class="project">
+                    <h3>Turnelle</h3>
+                    <p class="field">Interactive drama</p>
+                    <figure class="turnelle"><img src="images/projects/turnelle.jpg" alt="Turnelle’s discovery screen with Lycan King selected in the story carousel"></figure>
+                    <p>A viewer can do more than press play. In an interactive drama, a choice has to arrive while the character still has time to act.</p>
+                    <details><summary>Explore the product design</summary>
+                        <p>The discovery experience brings 11 interactive dramas into one library. Readers can browse by genre, save a title and open its player. The screen above shows the working discovery interface.</p>
+                        <a href="images/projects/turnelle.jpg">View the interface at full size</a>
+                    </details>
+                </article>
+                <article class="project">
+                    <h3>StoryLLM</h3>
+                    <p class="field">Language models for narrative</p>
+                    <figure class="manuscript" aria-label="Illustrative writing prompt"><small>Writing prompt</small><blockquote>She came to return the key. Why does she keep it?</blockquote></figure>
+                    <p>A plausible next sentence can still be the wrong turn for a story. I’m interested in how a model can carry a character’s motives through a scene.</p>
+                    <details><summary>Research behind the project</summary>
+                        <p>My work on story foundation models draws on earlier research into character psychology and controllable story generation. The prompt above illustrates the writing problem.</p>
+                        <a href="https://aclanthology.org/2022.coling-1.564/">Related paper on controllable story generation</a>
+                    </details>
+                </article>
+            </div>
+            <details class="research-bio"><summary>Research background</summary>
+                    <p class="background">
+                        I am a Research Scientist at <a href="https://github.com/SkyworkAI"><strong>Skywork AI, Kunlun Inc.</strong></a> Currently, I am passionate about
+                        <strong>Story-driven World Model</strong> and <strong>AI Game</strong>.
+                        I received my Ph.D. from <a href="http://www.iie.ac.cn">Institute of Information Engineering (IIE)</a>,
+                        <a href="http://www.ucas.edu.cn">Chinese Academy of Sciences (CAS)</a>, advised by Prof. <a href="http://people.ucas.ac.cn/~0031884">Yue Hu</a>.
+                    </p>
+
+<p>
+                            My research focuses on <strong>Multimodal Story Understanding & Generation</strong> and <strong>Cognitive Modeling</strong>,
+                            spanning applications in story/script/novel generation, social AI, gaming, and metaverse. My interdisciplinary interests include:
+                            (1) leveraging deep learning to investigate cognitive psychology and sociology questions;
+                            (2) applying cognitive and sociological insights to advance NLP and multimodal intelligence.
+                            My ultimate vision is to build a <em>Ready Player One</em>-style <strong>Metaverse</strong> — an immersive world where AI systems can understand human minds,
+                            create compelling narratives, and enable seamless human-agent interaction.
+                        </p>
+</details>
+        </section>
 
         <!-- News Section -->
         <section id="news">

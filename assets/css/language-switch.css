@@ -1,0 +1,28 @@
+.language-switch {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  gap:.12rem;
+  padding:3px 5px;
+  border:1px solid #222829;
+  border-radius:2rem;
+  background:#fffefa;
+  color:#777b78;
+  font:500 .91rem/1 Georgia,"Songti SC",serif;
+  white-space:nowrap;
+}
+body > nav > ul + .language-switch { margin-inline:.45rem clamp(.5rem,2vw,1.5rem); }
+.language-switch button {
+  appearance:none;
+  min-width:2.4rem;
+  min-height:1.8rem;
+  padding:.2rem .45rem;
+  border:0;
+  border-radius:2rem;
+  font:inherit;
+  color:#626865;
+  background:transparent;
+  cursor:pointer;
+}
+.language-switch button[aria-pressed="true"] { background:#b5d9df; color:#122125; }
+.language-switch button:focus-visible { outline:2px solid #347386; outline-offset:1px; }

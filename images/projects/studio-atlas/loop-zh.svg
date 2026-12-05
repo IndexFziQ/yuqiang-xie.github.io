@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 716" font-family="system-ui,sans-serif"><title>从剧本到可玩发行，再回到下一部剧</title><defs>
+<marker id="a0" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#efc391"/></marker>
+<marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8dddd5"/></marker>
+<marker id="a2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#adc4ff"/></marker>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#354754"/></pattern></defs>
+<rect width="100%" height="100%" fill="#101e27"/><rect width="100%" height="100%" fill="url(#dots)"/>
+<text x="34" y="35" font-size="23" font-weight="650" fill="#f6f7f1">colx studio</text>
+<text x="34" y="64" font-size="17" font-weight="480" fill="#efc391">剧本 → 场次 → 镜头任务</text>
+<text x="650" y="57" font-size="14" font-weight="480" fill="#b4c8cd">同一条运行记录串起镜头、分支、素材与发行版本。</text>
+<rect x="34" y="96" width="335" height="283" rx="12" fill="#182b35" stroke="#48606b"/>
+<text x="50" y="120" font-size="13" font-weight="650" fill="#efc391">短剧制作 Harness</text>
+<text x="50" y="151" font-size="24" font-weight="640" fill="#f6f7f1">Colgame Studio</text>
+<text x="50" y="173" font-size="13" font-weight="480" fill="#b4c8cd">coldrama · 无限画布</text>
+<path d="M56 204v35" fill="none" stroke="#efc391" stroke-width="1.65"/>
+<circle cx="56" cy="199" r="4" fill="#efc391"/>
+<text x="69" y="203" font-size="16" font-weight="600" fill="#f6f7f1">drama_agent → 镜头包</text>
+<text x="69" y="222" font-size="13" font-weight="480" fill="#b4c8cd">剧本节拍、参考资产、走位与机位</text>
+<path d="M56 250v35" fill="none" stroke="#efc391" stroke-width="1.65"/>
+<circle cx="56" cy="245" r="4" fill="#efc391"/>
+<text x="69" y="249" font-size="16" font-weight="600" fill="#f6f7f1">colaigc</text>
+<text x="69" y="268" font-size="13" font-weight="480" fill="#b4c8cd">文生视频、角色音色、图像参考</text>
+<path d="M56 296v35" fill="none" stroke="#efc391" stroke-width="1.65"/>
+<circle cx="56" cy="291" r="4" fill="#efc391"/>
+<text x="69" y="295" font-size="16" font-weight="600" fill="#f6f7f1">Blender · Atlas · Tripo</text>
+<text x="69" y="314" font-size="13" font-weight="480" fill="#b4c8cd">三维预演、相机与深度、三维资产</text>
+<circle cx="56" cy="337" r="4" fill="#efc391"/>
+<text x="69" y="341" font-size="16" font-weight="600" fill="#f6f7f1">colmusic + 导演审片</text>
+<text x="69" y="360" font-size="13" font-weight="480" fill="#b4c8cd">比较候选，混对白与配乐，锁定成片</text>
+<path d="M369 239h19" fill="none" stroke="#efc391" stroke-width="1.65" stroke-dasharray="5 5" marker-end="url(#a0)"/>
+<rect x="392" y="96" width="335" height="283" rx="12" fill="#182b35" stroke="#48606b"/>
+<text x="408" y="120" font-size="13" font-weight="650" fill="#8dddd5">互动改编 Harness</text>
+<text x="408" y="151" font-size="24" font-weight="640" fill="#f6f7f1">可玩分支</text>
+<text x="408" y="173" font-size="13" font-weight="480" fill="#b4c8cd">自制或已有短剧成片</text>
+<path d="M414 204v35" fill="none" stroke="#8dddd5" stroke-width="1.65"/>
+<circle cx="414" cy="199" r="4" fill="#8dddd5"/>
+<text x="427" y="203" font-size="16" font-weight="600" fill="#f6f7f1">colplay</text>
+<text x="427" y="222" font-size="13" font-weight="480" fill="#b4c8cd">在角色行动前找出抉择点</text>
+<path d="M414 250v35" fill="none" stroke="#8dddd5" stroke-width="1.65"/>
+<circle cx="414" cy="245" r="4" fill="#8dddd5"/>
+<text x="427" y="249" font-size="16" font-weight="600" fill="#f6f7f1">coldesign</text>
+<text x="427" y="268" font-size="13" font-weight="480" fill="#b4c8cd">选项说清意图，交互动作容易理解</text>
+<path d="M414 296v35" fill="none" stroke="#8dddd5" stroke-width="1.65"/>
+<circle cx="414" cy="291" r="4" fill="#8dddd5"/>
+<text x="427" y="295" font-size="16" font-weight="600" fill="#f6f7f1">colcut</text>
+<text x="427" y="314" font-size="13" font-weight="480" fill="#b4c8cd">剪出不同后果，校准分支汇合点</text>
+<circle cx="414" cy="337" r="4" fill="#8dddd5"/>
+<text x="427" y="341" font-size="16" font-weight="600" fill="#f6f7f1">coldemo</text>
+<text x="427" y="360" font-size="13" font-weight="480" fill="#b4c8cd">逐条试玩，和剧情图核对后果</text>
+<path d="M727 239h19" fill="none" stroke="#8dddd5" stroke-width="1.65" marker-end="url(#a1)"/>
+<rect x="750" y="96" width="335" height="283" rx="12" fill="#182b35" stroke="#48606b"/>
+<text x="766" y="120" font-size="13" font-weight="650" fill="#adc4ff">发行与变现</text>
+<text x="766" y="151" font-size="24" font-weight="640" fill="#f6f7f1">Turnelle</text>
+<text x="766" y="173" font-size="13" font-weight="480" fill="#b4c8cd">素材版本关联到交付版本</text>
+<path d="M772 204v35" fill="none" stroke="#adc4ff" stroke-width="1.65"/>
+<circle cx="772" cy="199" r="4" fill="#adc4ff"/>
+<text x="785" y="203" font-size="16" font-weight="600" fill="#f6f7f1">colmarket</text>
+<text x="785" y="222" font-size="13" font-weight="480" fill="#b4c8cd">围绕剧情选择剪出投放钩子</text>
+<path d="M772 250v35" fill="none" stroke="#adc4ff" stroke-width="1.65"/>
+<circle cx="772" cy="245" r="4" fill="#adc4ff"/>
+<text x="785" y="249" font-size="16" font-weight="600" fill="#f6f7f1">Meta · AppLovin · TikTok</text>
+<text x="785" y="268" font-size="13" font-weight="480" fill="#b4c8cd">按素材记录点击、投放花费</text>
+<path d="M772 296v35" fill="none" stroke="#adc4ff" stroke-width="1.65"/>
+<circle cx="772" cy="291" r="4" fill="#adc4ff"/>
+<text x="785" y="295" font-size="16" font-weight="600" fill="#f6f7f1">Turnelle 播放器</text>
+<text x="785" y="314" font-size="13" font-weight="480" fill="#b4c8cd">选择 → 下一幕 → 付费解锁</text>
+<circle cx="772" cy="337" r="4" fill="#adc4ff"/>
+<text x="785" y="341" font-size="16" font-weight="600" fill="#f6f7f1">colgrowth</text>
+<text x="785" y="360" font-size="13" font-weight="480" fill="#b4c8cd">点击率、留存、解锁与广告回报</text>
+<rect x="34" y="462" width="1051" height="173" rx="12" fill="#253438" stroke="#776b52"/>
+<text x="50" y="492" font-size="19" font-weight="640" fill="#efc391">RSI · 审片与观众反馈</text>
+<text x="51" y="534" font-size="17" font-weight="640" fill="#f6f7f1">定位证据</text>
+<text x="51" y="557" font-size="13" font-weight="480" fill="#b4c8cd">按镜头或发行版本追溯</text>
+<path d="M271 530h23" fill="none" stroke="#efc391" stroke-width="1.65" marker-end="url(#a0)"/>
+<text x="310" y="534" font-size="17" font-weight="640" fill="#f6f7f1">判断归属</text>
+<text x="310" y="557" font-size="13" font-weight="480" fill="#b4c8cd">技能／记忆／工具／智能体提示词</text>
+<path d="M530 530h23" fill="none" stroke="#efc391" stroke-width="1.65" marker-end="url(#a0)"/>
+<text x="569" y="534" font-size="17" font-weight="640" fill="#f6f7f1">同题复测与人审</text>
+<text x="569" y="557" font-size="13" font-weight="480" fill="#b4c8cd">同批未见用例、退化与成本</text>
+<path d="M789 530h23" fill="none" stroke="#efc391" stroke-width="1.65" marker-end="url(#a0)"/>
+<text x="828" y="534" font-size="17" font-weight="640" fill="#f6f7f1">放行或回退</text>
+<text x="828" y="557" font-size="13" font-weight="480" fill="#b4c8cd">通过则入版，退化则回滚</text>
+<path d="M649 567v26H410v-22" fill="none" stroke="#efc391" stroke-width="1.65" marker-end="url(#a0)"/>
+<text x="446" y="615" font-size="13" font-weight="480" fill="#efc391">未过复测 → 退回候选</text>
+<path d="M34 343H23V480H32" fill="none" stroke="#efc391" stroke-width="1.65" marker-end="url(#a0)"/>
+<path d="M916 380v47H865v31" fill="none" stroke="#adc4ff" stroke-width="1.65" marker-end="url(#a2)"/>
+<text x="392" y="404" font-size="14" font-weight="480" fill="#8dddd5">剧情图 → 可玩交付版本</text>
+<text x="750" y="404" font-size="14" font-weight="480" fill="#adc4ff">发行反馈 → 待验证假设</text>
+<text x="34" y="445" font-size="13" font-weight="480" fill="#b4c8cd">colscheme  /  场次与分支 ID  ·  固定模型和技能版本  ·  素材、成本与运行账本</text>
+<text x="34" y="404" font-size="14" font-weight="480" fill="#efc391">导演定版 → 成片与镜头清单</text>
+<path d="M990 636v24H11V81H90v11" fill="none" stroke="#efc391" stroke-width="1.65" stroke-dasharray="5 5" marker-end="url(#a0)"/>
+<text x="34" y="690" font-size="15" font-weight="480" fill="#efc391">通过复测的版本供下一部剧调用。</text>
+<text x="740" y="690" font-size="13" font-weight="480" fill="#b4c8cd">虚线表示跨系统整合设计。</text>
+</svg>

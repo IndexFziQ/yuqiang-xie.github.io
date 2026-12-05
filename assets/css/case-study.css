@@ -32,3 +32,6 @@ section > p { max-width: 72ch; }
 .sources { margin-top: 1rem; }
 footer { border-top: 1px solid var(--line); border-bottom: 0; padding: 1.2rem 0 2rem; }
 @media(max-width:650px){ .columns { grid-template-columns: 1fr; gap: 1.1rem; } .stats,.pipeline{gap:.8rem} .pipeline{grid-template-columns:1fr} .pipeline li{display:grid;grid-template-columns:6.3rem 1fr;align-items:center} section{padding:1.6rem 0} }
+
+nav a:first-child {margin-right:auto}
+html:lang(zh) :is(h1,h2) {letter-spacing:0}

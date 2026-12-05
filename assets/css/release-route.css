@@ -1,0 +1,70 @@
+.route-film {margin:1.3rem 0 2rem}
+.route-film video {display:block;width:100%;background:#111;aspect-ratio:16/9;object-fit:contain;border-radius:4px}
+.audience-screens {margin-top:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.audience-screens img {aspect-ratio:16/10;object-fit:contain;background:#17151d}
+.signal {border-bottom:1px solid #b8c3bb;padding:.75rem .1rem}
+.signal summary {cursor:pointer;font-weight:600;color:#21595b}
+.signal p {margin:.6rem 0 .5rem;max-width:65ch}
+@media(max-width:620px) {
+ .audience-screens {grid-template-columns:1fr}
+}
+
+.harness-overview {margin:2.5rem 0;scroll-margin-top:5rem}
+.harness-overview a {display:block}
+.harness-overview img {width:100%;height:auto;display:block;border-radius:4px}
+.harness-overview .overview-zh,html:lang(zh) .harness-overview .overview-en {display:none}
+html:lang(zh) .harness-overview .overview-zh {display:block}
+.harness-overview a:focus-visible {outline:2px solid #42705a;outline-offset:3px}
+.original-film {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);margin:2rem 0;padding:clamp(1.1rem,3vw,2rem);background:#172822;border-radius:4px;color:#fff8e9;scroll-margin-top:5rem}
+.original-film-copy small,.original-film figcaption {font-size:.82rem;color:#c3cfc2}
+.original-film-copy h2 {font:500 clamp(2rem,4vw,3.2rem)/1.05 Georgia,serif;letter-spacing:-.035em;color:#fff8e9;margin:.5rem 0 .75rem}
+.original-film-copy p {font-size:1rem;line-height:1.5;color:#e8eadf;margin:0 0 .9rem}
+.original-film-copy a {color:#e6c598;text-decoration:underline;text-underline-offset:.2em}
+.original-film figure {margin:0}.original-film video {display:block;width:100%;aspect-ratio:16/9;background:#0e110f;border-radius:2px}
+.original-film figcaption {margin:.45rem 0 0}
+@media(max-width:700px){.original-film{grid-template-columns:1fr}.original-film-copy p{margin-bottom:.45rem}}
+.edit-review {margin:1.4rem 0 2.5rem;padding:clamp(1rem,3vw,2rem);border:1px solid #c6cfbf;border-radius:4px;scroll-margin-top:5rem;color:#213a32;background:#f7f5ec}
+.edit-review header {margin:0;padding:0;text-align:left}
+.edit-review h2 {font:500 clamp(1.65rem,3.5vw,2.6rem)/1.15 Georgia,serif;margin:.45rem 0}
+.edit-review p {font-size:1rem;line-height:1.55;margin:.3rem 0 .7rem}
+.edit-review small {color:#476654;font-size:.84rem}
+.edit-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.8rem 0 1rem}
+.edit-pair figure {margin:0}
+.edit-pair figcaption {font-size:.9rem;font-weight:600;margin:0 0 .35rem}
+.edit-pair video {display:block;width:100%;aspect-ratio:16/9;background:#19241e;border-radius:2px}
+.edit-finding {display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:1rem}
+.edit-rule {border-top:1px solid #b9c7b8;padding-top:.75rem}
+.edit-rule>p {font-weight:600}
+.edit-rule summary {cursor:pointer;color:#2f634e;font-size:.92rem}
+@media(max-width:640px){.edit-pair,.edit-finding {grid-template-columns:1fr}.edit-finding {gap:0}}
+.lycan-case {--edge:clamp(.8rem,2.6vw,1.85rem); --amber:#e8bd87; margin:2rem 0;padding:0;min-width:0;overflow:hidden;border:1px solid #34403b;border-radius:12px;background:#101916;color:#f8f4ea;scroll-margin-top:5rem;color-scheme:dark}
+.lycan-case [hidden] {display:none}
+.lycan-case .lycan-heading {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0;padding:1.1rem var(--edge);background:linear-gradient(115deg,#25342e,#141c1a 70%);text-align:left}
+.lycan-heading small {font-size:.76rem;color:#c3c7bb;line-height:1.4}
+.lycan-case .lycan-heading h2 {margin:.1em 0 0;color:#fff6e8;font:500 clamp(2rem,4.5vw,3.5rem)/1 Georgia,serif;letter-spacing:-.05em}
+.lycan-case button {cursor:pointer;font-family:inherit}
+.lycan-loop,.lycan-unmute {display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;line-height:1.2;color:#f6f2e7}
+.lycan-loop {padding:.65rem 0 .65rem .2rem;background:transparent;border:0;white-space:nowrap}
+.loop-switch {display:inline-flex;align-items:center;width:2rem;height:1.12rem;padding:2px;border-radius:2rem;background:#505753}
+.loop-switch::after {content:"";width:.86rem;height:.86rem;border-radius:50%;background:#edece3}
+.lycan-loop[aria-pressed=true] .loop-switch {background:var(--amber)}
+.lycan-loop[aria-pressed=true] .loop-switch::after {transform:translateX(.88rem);background:#29251f}
+.lycan-screen {position:relative;background:#070a09}
+.lycan-screen video {display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:78svh;object-fit:contain;margin:0}
+.lycan-unmute {position:absolute;top:.8rem;right:var(--edge);min-height:2.5rem;padding:.4rem .72rem;border:1px solid #ffffff60;background:#101916dc;border-radius:2rem}
+.lycan-unmute:hover {background:#26352f}
+.lycan-case .lycan-notes {padding:.75rem var(--edge);border-bottom:1px solid #364039}
+.lycan-case .lycan-notes p {margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:1.3rem;font-family:inherit;font-size:.92rem;line-height:1.45;color:#e5e7dc}
+.lycan-case .lycan-notes p[hidden] {display:none}
+.lycan-notes small {color:#b0b9ae;white-space:nowrap;font-size:.72rem}
+.lycan-list {display:flex;gap:.6rem;align-items:stretch;padding:.8rem var(--edge) 1rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#706f5e #17211c;overscroll-behavior-x:contain}
+.lycan-list a {position:relative;display:flex;align-items:center;flex:1 0 0;min-width:0;gap:.65rem;padding:.45rem;border:1px solid #38443d;border-radius:6px;text-decoration:none;color:#e3e6da;scroll-snap-align:center;background:#18211e;text-align:left;overflow:hidden}
+.lycan-list a[aria-current] {background:#2b3027;border-color:var(--amber);color:#fff7e8}
+.lycan-list a[aria-current]::after {content:"";position:absolute;bottom:0;left:0;width:var(--progress,0%);height:2px;background:var(--amber)}
+.lycan-list a:hover {border-color:#98a69a;color:#fff}
+.lycan-list img {display:block;width:clamp(4rem,7vw,6rem);height:auto;aspect-ratio:16/10;object-fit:cover;flex:none;border-radius:3px}
+.lycan-option {display:grid;gap:.2rem;min-width:0}
+.lycan-option small {color:#bfc7ba;font-size:.72rem;font-variant-numeric:tabular-nums}
+.lycan-option strong {font-size:clamp(.88rem,1.1vw,1rem);line-height:1.16}
+.lycan-case :focus-visible {outline:2px solid #f4d49e;outline-offset:-3px}
+@media(max-width:720px){.lycan-list a{flex:0 0 min(69%,14rem)}.lycan-case .lycan-heading{gap:.6rem}.lycan-unmute{top:.45rem;right:.55rem;min-height:2.1rem}.lycan-case .lycan-notes p{gap:.65rem}.lycan-case .lycan-heading small{font-size:.7rem}}

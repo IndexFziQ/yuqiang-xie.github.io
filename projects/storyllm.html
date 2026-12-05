@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Yuqiang Xie built a story foundation model, evaluated its writing, and brought it to authors and players.">
+  <title>StoryLLM · Yuqiang Xie</title>
+  <link rel="stylesheet" href="../assets/css/storyllm.css?v=corpus-others">
+  <script defer src="../assets/js/storyllm-nav.js?v=1"></script>
+  <script defer src="../assets/js/storyllm-corpus.js?v=1"></script>
+</head>
+<body>
+  <nav class="site-head measure" aria-label="Portfolio">
+    <a class="signature" href="../index.html">Yuqiang Xie</a>
+    <a class="back-link" href="../index.html#work"><span aria-hidden="true">←</span> <span>All projects</span></a>
+  </nav>
+  <main>
+    <header class="mast">
+      <div class="mast-layout measure">
+        <div class="mast-copy">
+          <p class="role">Story foundation model</p>
+          <h1>Story<span>LLM</span></h1>
+          <p class="intro">I led the training of our storytelling LLM. We collected fiction and scripts, aligned scenes to footage, and taught the model to adapt novels for the screen.</p>
+          <div class="training-jumps"><a href="#pretraining-data">Explore data screening</a><a href="#sft-design">Explore adaptation SFT</a></div>
+        </div>
+        <figure class="specimen-art">
+          <img class="notebook" src="../images/projects/storyllm-cutout.png" alt="" decoding="async">
+          <figcaption class="index-slip">
+            <span class="record-title">SkyScript-100M</span>
+            <span class="record-kind">Shooting-script excerpt</span>
+            <dl>
+              <div><dt>Timecode</dt><dd>00:00:07.759</dd></div>
+              <div><dt>Framing</dt><dd>Medium shot</dd></div>
+              <div><dt>Emotion</dt><dd>Engaged, attentive</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <nav class="layer-nav" aria-label="StoryLLM sections">
+      <div class="measure">
+        <a href="#model-data" aria-current="location">Model data</a>
+        <a href="#model-training">Training</a>
+        <a href="#story-arena">Evaluation</a>
+        <a href="#products">Applications</a>
+      </div>
+    </nav>
+
+    <section class="layer measure" id="model-data" aria-labelledby="data-title">
+      <header class="layer-title">
+        <h2 id="data-title">Model data</h2>
+        <p>We collected novels, screenplays, films and short dramas. We paired films with their screenplays scene by scene and short dramas with their episode scripts.</p>
+      </header>
+<div class="curation-sheet" id="pretraining-data"><h3>What makes it into pretraining?</h3><fieldset class="editor-views"><legend>Screening process</legend>
+<input class="panel-radio" type="radio" name="selection" id="selection-1" checked>
+<input class="panel-radio" type="radio" name="selection" id="selection-0">
+<div class="view-picks"><label for="selection-1">Full corpus · design</label><label for="selection-0">SkyScript · published pipeline</label></div><div class="view-content choice-a"><ol class="manuscript-steps">
+<li><strong>Extract shots</strong><p>A multimodal model proposes a structured record for each keyframe.</p></li>
+<li><strong>Screen and repair</strong><p>Flag blur and occlusion. Repair malformed JSON before using the annotations.</p></li>
+<li><strong>Ground the labels</strong><p>Check named objects against detections. Locate faces to refine character records.</p></li>
+<li><strong>Calibrate by hand</strong><p>Reviewers add omissions, fix labels and return batches that miss the standard.</p></li>
+</ol><dl class="audit-strip"><div><dt>Dramas in the error audit</dt><dd>500</dd></div><div><dt>Blurred or occluded frames in the audit</dt><dd>5,441</dd></div><div><dt>Annotators on calibration</dt><dd>12</dd></div><div><dt>Final sampled annotation accuracy</dt><dd>&gt;90%</dd></div></dl><a class="study-source" href="https://arxiv.org/html/2408.09333v2#S3.SS2">SkyScript-100M · Methods, §§3.2–3.5</a></div><div class="view-content choice-b"><ol class="manuscript-steps">
+<li><strong>Identify the work</strong><p>Give each novel, edition and adaptation a shared work ID. Keep source and synthetic records traceable.</p></li>
+<li><strong>Clean the text</strong><p>Recover chapters, speakers and scene boundaries. Remove boilerplate and flag broken or repeated passages.</p></li>
+<li><strong>Check the pairing</strong><p>For paired material, match events and speakers across page and screen. Keep uncertain matches for review.</p></li>
+<li><strong>Split, then sample</strong><p>Group related works and near-duplicates before splitting by IP. Diversify the training split by genre, source and form.</p></li>
+</ol><p class="design-note">Output: traceable training text, verified scene pairs and a separate set of unseen works.</p></div></fieldset></div>
+      <div class="corpus-spread">
+        <div class="pairing-map">
+          <h3>How the materials fit together</h3>
+          <table class="pairing-table" aria-label="Source materials and their paired scripts">
+            <thead><tr><th scope="col">Source material</th><th scope="col">Paired text</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Feature film</th><td><strong>Screenplay</strong><small>Filmed action and dialogue, scene by scene.</small></td></tr>
+              <tr><th scope="row">Short drama</th><td><strong>Episode script</strong><small>Where each episode opens, turns and cuts to black.</small></td></tr>
+              <tr><th scope="row">Novel chapter</th><td><strong>Book breakdown</strong><small>Who wants what, what changes and why.</small></td></tr>
+              <tr><th scope="row">Scripted scene</th><td><strong>Shooting script</strong><small>Shot order, framing and how the actors move.</small></td></tr>
+            </tbody>
+          </table>
+          <dl class="corpus-origin">
+            <div><dt>Collected by our team</dt><dd>Source works, scripts and production documents.</dd></div>
+            <div><dt>Synthesized by our team</dt><dd>Alternative scene drafts and shot breakdowns built from source material.</dd></div>
+          </dl>
+        </div>
+        <figure class="corpus-mix" aria-labelledby="mix-title">
+          <figcaption>
+            <h3 id="mix-title">Genres &amp; story tags</h3>
+            <p>Illustrative weights for a sample collection</p>
+          </figcaption>
+          <div class="mix-modes" role="group" aria-label="Distribution view" hidden>
+            <button type="button" data-view="genre" aria-controls="mix-genre" aria-pressed="true">Genres</button>
+            <button type="button" data-view="tags" aria-controls="mix-tags" aria-pressed="false">Story tags</button>
+          </div>
+          <div class="mix-body">
+            <div class="mix-wheel" aria-hidden="true" hidden>
+              <svg viewBox="0 0 128 128" focusable="false"><circle class="wheel-guide" cx="64" cy="64" r="59"/><g class="mix-arcs"></g></svg>
+              <div class="wheel-caption"><strong class="wheel-value"></strong><span class="wheel-name"></span></div>
+            </div>
+            <div class="mix-options" id="mix-genre" data-unit="genre">
+              <p class="mix-unit">One primary genre per work.</p>
+              <ul aria-label="Genre distribution">
+                <li><button type="button"><span>Romance</span><b>19%</b></button></li>
+                <li><button type="button"><span>Contemporary drama</span><b>15%</b></button></li>
+                <li><button type="button"><span>Fantasy</span><b>13%</b></button></li>
+                <li><button type="button"><span>Mystery &amp; suspense</span><b>11%</b></button></li>
+                <li><button type="button"><span>Period drama</span><b>7%</b></button></li>
+                <li><button type="button"><span>Comedy</span><b>5%</b></button></li>
+                <li><button type="button"><span>Others</span><b>30%</b></button></li>
+              </ul>
+            </div>
+            <div class="mix-options" id="mix-tags" data-unit="tags">
+              <p class="mix-unit">Share of all tags assigned. A work can have several.</p>
+              <ul aria-label="Story tag distribution">
+                <li><button type="button"><span>Hidden identity</span><b>17%</b></button></li>
+                <li><button type="button"><span>Family conflict</span><b>15%</b></button></li>
+                <li><button type="button"><span>Power imbalance</span><b>13%</b></button></li>
+                <li><button type="button"><span>Revenge</span><b>10%</b></button></li>
+                <li><button type="button"><span>Second-chance love</span><b>8%</b></button></li>
+                <li><button type="button"><span>Redemption</span><b>7%</b></button></li>
+                <li><button type="button"><span>Others</span><b>30%</b></button></li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <figure class="scale-figure">
+        <header class="scale-heading"><h3>SkyScript-100M</h3><p>Published short-drama dataset · Corresponding author</p></header>
+        <div class="dataset-scale">
+          <div><strong>≈80K</strong><span>short episodes collected</span></div>
+          <div><strong>≈10M</strong><span>shooting scripts extracted</span></div>
+          <div><strong>1B</strong><span>script–shooting script pairs</span></div>
+        </div>
+        <figcaption>Each extracted shooting script was used to reconstruct 100 possible source scripts.</figcaption>
+      </figure>
+      <div class="dataset-links">
+        <details class="paper-detail">
+          <summary>View the original construction diagram</summary>
+          <figure>
+            <a href="../images/projects/skyscript-pipeline.png" aria-label="Open the full-size SkyScript figure"><img loading="lazy" width="2462" height="1106" src="../images/projects/skyscript-pipeline.png" alt="SkyScript-100M data construction pipeline"></a>
+            <figcaption><a href="https://github.com/vaew/SkyScript-100M/blob/main/skyscript.png">Original figure · SkyScript-100M</a></figcaption>
+          </figure>
+        </details>
+        <a class="source-link" href="https://arxiv.org/abs/2408.09333">Research paper</a>
+      </div>
+    </section>
+
+    <section class="layer measure" id="model-training" aria-labelledby="training-title">
+      <span class="anchor-alias" id="adaptation-feedback" aria-hidden="true"></span>
+      <header class="layer-title"><h2 id="training-title">Training</h2><p>We synthesized scene drafts and shot breakdowns from source texts. In the adaptation editor, writers’ choices and revisions gave us preference data for the same passage.</p></header><div class="sft-blueprint" id="sft-design"><span class="work-label">Current research design</span><h3>From a novel chapter to an SFT example</h3><ol class="manuscript-steps">
+<li><strong>Map the beats</strong><p>Story IR tracks the source passage, who knows what, and which setup each payoff needs.</p></li>
+<li><strong>Plan the adaptation</strong><p>Set a duration. Mark what must survive, what can be compressed, and which thoughts can become actions.</p></li>
+<li><strong>Draft alternatives</strong><p>Give a teacher model the same passage, brief and time budget. Vary one adaptation decision across two drafts.</p></li>
+<li><strong>Select the target</strong><p>Check causality, character knowledge, required lines and length. Editors blind-compare passing drafts and may tie or revise.</p></li>
+</ol></div><article class="sample-desk"><header><span class="work-label">Original worked example · 20-second scene brief</span><h3>The blue thread</h3></header><div class="novel-leaf"><b>Novel passage</b><blockquote>Before work, Lin wedged a blue thread in the drawer seam. That evening the drawer was shut, but the thread lay on the floor. Her brother held out his hand for the spare key. For once, she wanted to say no.</blockquote></div><div class="beat-chain"><span>Plant the thread</span><i aria-hidden="true">→</i><span>Discover the change</span><i aria-hidden="true">→</i><span>Withhold the key</span></div><fieldset class="editor-views"><legend>Compare two adaptation choices</legend>
+<input class="panel-radio" type="radio" name="draft" id="draft-0" checked>
+<input class="panel-radio" type="radio" name="draft" id="draft-1">
+<div class="view-picks"><label for="draft-0">Keep the setup</label><label for="draft-1">Cut the setup</label></div><div class="view-content choice-a"><div class="sample-comparison"><div class="script-leaf"><b>INT. HALLWAY – MORNING</b><p>Lin pinches a blue thread in the drawer as she closes it.</p><b>INT. HALLWAY – EVENING</b><p>The drawer is shut. The blue thread is on the floor. Her brother holds out his palm. Lin pockets the key.</p></div><aside class="editor-mark"><b>SFT target</b><p>The thread tells us the drawer was opened. Pocketing the key makes her decision visible and leaves the opener’s identity unresolved.</p></aside></div></div><div class="view-content choice-b"><div class="sample-comparison"><div class="script-leaf"><b>INT. HALLWAY – EVENING</b><p>The drawer is shut. The blue thread is on the floor. Her brother holds out his palm. Lin pockets the key.</p></div><aside class="editor-mark"><b>Return for repair</b><p>Without the morning shot, the thread gives the audience no evidence. Restore that setup and keep the evening scene intact.</p></aside></div></div></fieldset></article><div class="sample-outputs"><div class="sample-output-heading">What enters training</div><div><b>SFT</b><p>Input: source passage, adaptation brief and constraints. Target: the accepted screenplay scene. Keep beat IDs and review notes alongside it for audit.</p></div><div><b>DPO</b><p>For a shared input, save the editor’s preferred and rejected drafts when preference is explicit. A regeneration click alone leaves the pair undecided.</p></div></div><details class="sample-tasks"><summary>Four supervision tasks from one passage</summary><ul><li><b>Breakdown</b><span>Source passage → beats with source spans, causal links and character knowledge.</span></li><li><b>Plan</b><span>Beat map + duration → keep, compress or merge decisions, with protected setups and payoffs.</span></li><li><b>Write</b><span>Passage + accepted plan → a scene with a heading, playable action and dialogue.</span></li><li><b>Revise</b><span>Faulty scene + source evidence → a local rewrite that repairs the specific defect.</span></li></ul></details>
+<div class="playbook-loop"><b class="loop-name">Harness + RSI</b><h3>When does one edit become a reusable rule?</h3><p>Change one decision and replay the scene. Test the proposed rule on an unseen IP against direct adaptation, tracking causal errors, blind preference and editing time. Keep its scope and counterexamples if it holds up.</p></div><div class="training-finding"><b>Earlier training runs</b><span>DPO gave the clearest improvement in adaptation. Our exploratory GRPO runs showed no gain.</span></div>
+    </section>
+
+    <section class="layer measure" id="story-arena" aria-labelledby="eval-title">
+      <header class="layer-title">
+        <h2 id="eval-title">Evaluation</h2>
+        <p>Writers and story experts compared two drafts at a time. Their judgments guided model selection. Product A/B tests tracked what happened after release.</p>
+      </header>
+      <div class="arena">
+        <div class="arena-result">
+          <div class="arena-byline"><h3>Story Arena</h3><span>Internal · March 2025</span></div>
+          <div class="arena-numbers">
+            <div><b>≈5,000</b><span>pairwise matchups</span></div>
+            <div><b>10</b><span>models evaluated</span></div>
+          </div>
+          <p>For fan fiction, the panel preferred our model to the Claude version it tested. The head-to-head win rate is unpublished.</p>
+        </div>
+        <figure class="ballot" aria-label="The six criteria used by the Story Arena panel">
+          <svg class="criterion-lines" viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none"><path d="M110 41H140L200 105 140 169H110M290 41H260L200 105 260 169H290M110 105H290"/></g>
+          </svg>
+          <div class="ballot-center" aria-hidden="true">A<span>/</span>B</div>
+          <ul>
+            <li>Character consistency</li><li>Writing quality</li>
+            <li>Logical consistency</li><li>Content diversity</li>
+            <li>Scene continuity</li><li>Format accuracy</li>
+          </ul>
+        </figure>
+      </div>
+      <div class="online-measures"><b>Product A/B metrics</b><ul><li>Like rate</li><li>Time spent</li><li>Paid conversion</li></ul></div>
+    </section>
+
+    <section class="layer measure" id="products" aria-labelledby="products-title">
+      <header class="layer-title"><h2 id="products-title">Applications</h2><p>Authors used the model to adapt and branch stories. Players encountered it through open-ended roleplay and story-driven characters.</p></header>
+      <div class="product-spread">
+        <div class="product-list">
+          <article><h3>Script adaptation</h3><p>Novel passages became scene drafts. Writers’ ratings and revisions fed the next training round.</p></article>
+          <article><h3>Fan-fiction writing</h3><p>The writing team switched its drafting workflow from Claude to StoryLLM after the Arena comparison.</p></article>
+          <article><h3>Interactive novels</h3><p>Editors used the authoring platform to write choices and their consequences with the model.</p></article>
+          <article><h3>Discord StoryBot</h3><p>Players found the bot in the Discord directory and added it to their own servers, bringing daily users and new community members.</p></article>
+        </div>
+        <article class="linky" id="linky">
+          <div class="linky-heading"><h3>Linky</h3><a href="https://linke.ai/home" class="source-link">Product site</a></div>
+          <figure><img src="../images/projects/linky-product-2024.webp" loading="lazy" width="1269" height="519" alt="Linky app screens showing character discovery, dialogue, character creation, subscriptions and purchases">
+            <figcaption><a href="https://static.cninfo.com.cn/finalpage/2024-08-24/1220965543.PDF#page=22">Product screens · Kunlun’s 2024 interim report</a></figcaption></figure>
+          <div class="linky-stats"><div><b>500K+</b><span>daily active users</span></div><div><b>10K+</b><span>user creations per day</span></div></div>
+          <p class="disclosure">Product-wide figures reported in 2024. Linky later reached monthly profitability in September 2026. <a href="https://static.cninfo.com.cn/finalpage/2026-10-30/1225644210.PDF#page=11">Q3 disclosure</a></p>
+          <details><summary>Our character-dialogue work</summary><p>My recollection is that conversation continuation and dialogue turns each roughly doubled. The comparison cohort and measurement window still need confirmation.</p></details>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot measure"><a href="../index.html#work">Back to projects</a><a href="skyreels.html">Read SkyReels →</a></footer>
+</body>
+</html>

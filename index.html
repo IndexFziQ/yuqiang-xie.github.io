@@ -11,12 +11,35 @@
         location.replace('projects/turnelle.html' + location.search + location.hash);
       }
     </script>
-    <link rel="icon" type="image/jpg" href="images/avatar.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/webp" href="images/avatar-96.webp">
+    <link rel="preload" as="image" href="images/projects/last-train/typewriter.webp" fetchpriority="high">
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css"></noscript>
     <style>
+        @font-face {
+          font-family: 'Cormorant Garamond';
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+          src: url(assets/webfonts/cormorant-italic.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Cormorant Garamond';
+          font-style: normal;
+          font-weight: 400 700;
+          font-display: swap;
+          src: url(assets/webfonts/cormorant-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+        @font-face {
+          font-family: 'Source Sans 3';
+          font-style: normal;
+          font-weight: 300 600;
+          font-display: swap;
+          src: url(assets/webfonts/source-sans-latin.woff2) format('woff2');
+          unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
         :root {
             --primary-color: #1a365d;
             --secondary-color: #2c5282;
@@ -558,10 +581,10 @@
         <header class="header" id="home">
             <div class="cut-stage" data-chapter="0">
                 <div class="cut-picture">
-                    <video class="main-reel" muted playsinline preload="auto" poster="images/projects/last-train/typewriter.jpg?v=rail-replies5" src="images/projects/last-train/last-train.mp4?v=choice-eyeline" aria-label="The Last Train. Two people walk to the carriage. At the open door she stops. You decide whether she boards or turns back.">
+                    <video class="main-reel" muted playsinline preload="auto" poster="images/projects/last-train/typewriter.webp" src="images/projects/last-train/last-train.mp4?v=fast-start" aria-label="The Last Train. Two people walk to the carriage. At the open door she stops. You decide whether she boards or turns back.">
                     <track data-cues="[[15.755,16.885,&quot;You always stop here.&quot;],[18.312,19.522,&quot;You always look back.&quot;]]" kind="captions" srclang="en" label="English" src="images/projects/last-train/last-train-en.vtt?v=rail-replies5">
                     </video>
-                    <img class="door-frame" hidden src="images/projects/last-train/choice-eyeline.jpg" alt="">
+                    <img class="door-frame" hidden src="images/projects/last-train/choice-eyeline.webp" fetchpriority="low" alt="">
                     <video class="ending-reel" muted playsinline preload="none" hidden aria-label="Your selected ending">
                         <track data-cues="[[0.62,1.61,&quot;You never ask.&quot;],[3.108,4.008,&quot;Stay.&quot;]]" data-branch="stay" kind="captions" srclang="en" label="English" src="images/projects/last-train/stay-en.vtt?v=rail-replies5">
                         <track data-cues="[[0.42,1.47,&quot;I thought you would follow.&quot;]]" data-branch="board" kind="captions" srclang="en" label="English" src="images/projects/last-train/board-en.vtt?v=rail-replies5">
@@ -569,7 +592,7 @@
                 </div>
                 <div class="film-captions" aria-live="polite" aria-atomic="true"><span></span></div>
                 <div class="cut-overlay">
-                    <div class="cut-mast"><span><img src="images/avatar.jpg" alt="" width="36" height="36"> Yuqiang Xie · Story AI researcher</span><a href="#work">Explore projects ↘</a></div>
+                    <div class="cut-mast"><span><img src="images/avatar-96.webp" alt="" width="36" height="36"> Yuqiang Xie · Story AI researcher</span><a href="#work">Explore projects ↘</a></div>
                     <div class="cut-copy">
                         <h1>Towards Story World</h1>
                         <p class="cut-position">I work on multimodal storytelling and RSI agents that learn from feedback. My aim is a playable metaverse where AI brings what we imagine to life and our choices shape what happens next.</p>
@@ -584,13 +607,13 @@
                     <div class="cut-console">
                         <div class="cut-meta"><span class="cut-hint">Scroll to direct ↓</span><button type="button" class="cut-sound" hidden>Play with sound</button><button type="button" class="cut-play" hidden>Play film ▷</button></div>
                         <div class="cut-chapters" role="group" aria-label="Film chapters">
-                            <div class="chapter-entry"><button data-step="0" type="button" aria-pressed="true"><i></i><strong>StoryLLM</strong><small>Story foundation model</small></button><a class="chapter-object" href="projects/storyllm.html" aria-label="Explore StoryLLM"><img src="images/projects/storyllm-cutout.png" alt="" width="64" height="64"><span aria-hidden="true">↗</span></a></div>
-                            <div class="chapter-entry"><button data-step="1" type="button" aria-pressed="false"><i></i><strong>SkyReels</strong><small>Video data flywheel</small></button><a class="chapter-object" href="projects/skyreels.html" aria-label="Explore SkyReels"><img src="images/projects/skyreels-cutout.png" alt="" width="64" height="64"><span aria-hidden="true">↗</span></a></div>
-                            <div class="chapter-entry"><button data-step="2" type="button" aria-pressed="false"><i></i><strong>Turnelle</strong><small>Studio agents + RSI</small></button><a class="chapter-object" href="projects/turnelle.html" aria-label="Explore Turnelle"><img src="images/projects/turnelle-cutout.png" alt="" width="64" height="64"><span aria-hidden="true">↗</span></a></div>
+                            <div class="chapter-entry"><button data-step="0" type="button" aria-pressed="true"><i></i><strong>StoryLLM</strong><small>Story foundation model</small></button><a class="chapter-object" href="projects/storyllm.html" aria-label="Explore StoryLLM"><img src="images/projects/storyllm-cutout.webp" alt="" width="64" height="64"><span aria-hidden="true">↗</span></a></div>
+                            <div class="chapter-entry"><button data-step="1" type="button" aria-pressed="false"><i></i><strong>SkyReels</strong><small>Video data flywheel</small></button><a class="chapter-object" href="projects/skyreels.html" aria-label="Explore SkyReels"><img src="images/projects/skyreels-cutout.webp" alt="" width="64" height="64"><span aria-hidden="true">↗</span></a></div>
+                            <div class="chapter-entry"><button data-step="2" type="button" aria-pressed="false"><i></i><strong>Turnelle</strong><small>Studio agents + RSI</small></button><a class="chapter-object" href="projects/turnelle.html" aria-label="Explore Turnelle"><img src="images/projects/turnelle-cutout.webp" alt="" width="64" height="64"><span aria-hidden="true">↗</span></a></div>
                         </div>
                     </div>
                 </div>
-                <noscript><a class="plain-film" href="images/projects/last-train/last-train.mp4?v=choice-eyeline">Watch the short film ↗</a></noscript>
+                <noscript><a class="plain-film" href="images/projects/last-train/last-train.mp4?v=fast-start">Watch the short film ↗</a></noscript>
             </div>
         </header>
 
@@ -598,7 +621,7 @@
             <h2 class="section-title" id="about-title">About</h2>
             <div class="profile-intro">
                 <div class="profile-identity">
-                    <img src="images/avatar.jpg" width="2020" height="2020" loading="lazy" alt="Portrait of Yuqiang Xie">
+                    <img src="images/avatar-448.webp" width="448" height="448" loading="lazy" alt="Portrait of Yuqiang Xie">
                     <h3>Yuqiang Xie</h3>
                     <p>Story AI researcher</p>
                     <a href="#experience">Experience ↓</a>
@@ -864,7 +887,7 @@
                     <p class="role">Ph.D. in Cyberspace Security</p>
                     <p>Advisor: Prof. <a href="http://people.ucas.ac.cn/~0031884">Yue Hu</a></p>
 											</div>
-                <div class="timeline-logo logo-cas"><img src="images/cas_logo.png" alt="CAS"></div>
+                <div class="timeline-logo logo-cas"><img src="images/cas_logo.png" alt="CAS" loading="lazy"></div>
 										</div>
             
             <div class="timeline-item">
@@ -874,7 +897,7 @@
                     <p>School of Computer Science and Technology</p>
                     <p class="role">B.E. in Network Engineering</p>
                 </div>
-                <div class="timeline-logo"><img src="images/cumt_logo.webp" alt="CUMT" class="logo-square"></div>
+                <div class="timeline-logo"><img src="images/cumt_logo.webp" alt="CUMT" loading="lazy" class="logo-square"></div>
 								</div>
 							</section>
 					
@@ -972,7 +995,7 @@
 						<div class="container">
             <a class="visitor-tracker" href="https://mapmyvisitors.com/web/1c9ro">
                 <img src="https://mapmyvisitors.com/map.png?d=VNzgjSph99H-9PiS4XRPDrMNzyIDx0aMDuYLGlUMYmQ&amp;cl=ffffff&amp;w=340"
-                     width="340" height="190" alt="World map of visits to Yuqiang Xie’s homepage"
+                     width="340" height="190" loading="lazy" alt="World map of visits to Yuqiang Xie’s homepage"
                      onerror="this.hidden = true">
                 <span>Visitor statistics ↗</span>
             </a>
